@@ -1,0 +1,9 @@
+model,held_out,threshold,source_positive_groups,source_empty_groups,grid_winner,bootstrap_same_or_adjacent_out_of_1000,applied_threshold,source_positive_mask_dice,source_empty_fp_pct,source_mean_fp_pixels,test_positive_groups,test_dice,test_empty_fp_count,test_empty_frames,test_empty_fp_pct,test_mean_fp_pixels,t4_forward_median_ms,t4_forward_p95_ms,parameters
+convnext,C3,0.35,189,24,0.35,999,0.35,0.7919,37.5,47563.6,455,0.8905,1,1,100.0,360.0,26.92,27.95,28034305
+convnext,C3,0.50,189,24,0.35,999,0.35,0.7907,29.2,47129.7,455,0.8900,1,1,100.0,287.0,26.92,27.95,28034305
+deeplab,C3,0.35,189,24,0.35,993,0.35,0.7483,25.0,47456.8,455,0.8726,0,1,0.0,0.0,58.85,60.17,58748833
+deeplab,C3,0.50,189,24,0.35,993,0.35,0.7467,25.0,45697.0,455,0.8715,0,1,0.0,0.0,58.85,60.17,58748833
+convnext,C6,0.35,263,23,0.35,912,0.35,0.8429,30.4,38081.3,83,0.8349,0,5,0.0,0.0,29.65,30.85,28034305
+convnext,C6,0.50,263,23,0.35,912,0.35,0.8426,26.1,37765.0,83,0.8339,0,5,0.0,0.0,29.65,30.85,28034305
+deeplab,C6,0.35,263,23,0.35,998,0.35,0.8111,43.5,57917.2,83,0.7750,0,5,0.0,0.0,59.45,60.76,58748833
+deeplab,C6,0.50,263,23,0.35,998,0.35,0.8097,39.1,56302.5,83,0.7708,0,5,0.0,0.0,59.45,60.76,58748833

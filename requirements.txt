@@ -1,0 +1,3 @@
+# Install a compatible CUDA build of torch and torchvision first.
+numpy>=1.24
+Pillow>=9.4
