@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1132" viewBox="0 0 1740 1132" role="img" aria-labelledby="model-title model-desc">
+<title id="model-title">PolypNet architecture</title>
+<desc id="model-desc">Detailed ConvNeXt-Tiny encoder and custom decoder. The four encoder stages feed one-by-one channel projections. The five separable decoder stages combine projected features with bilinear upsampling and a high-resolution RGB skip. A one-channel head returns a 512 by 512 logit map. Two callouts detail the ConvNeXt block and the depthwise-separable decoder block.</desc>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1740" height="1132" rx="0" fill="#F4F7FB" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1740" height="10" rx="0" fill="#08675A" stroke="none" stroke-width="1.7"/>
+<text x="61" y="79" font-size="62" font-weight="750" fill="#14243B" text-anchor="start">PolypNet</text>
+<text x="65" y="123" font-size="32" font-weight="400" fill="#455875" text-anchor="start">ConvNeXt-Tiny encoder and custom decoder</text>
+<rect x="1326" y="43" width="355" height="69" rx="17" fill="#FFFFFF" stroke="#CAD7E7" stroke-width="1.7"/>
+<text x="1503.5" y="85" font-size="27" font-weight="720" fill="#14243B" text-anchor="middle">28,034,305 parameters</text>
+<rect x="48" y="155" width="1644" height="652" rx="21" fill="#FFFFFF" stroke="#CAD7E7" stroke-width="1.7"/>
+<text x="76" y="200" font-size="27" font-weight="700" fill="#234F8A" text-anchor="start">Encoder</text>
+<text x="211" y="200" font-size="21" font-weight="400" fill="#455875" text-anchor="start">ImageNet-1K initialization  ·  E1 to E4 output strides 4, 8, 16, 32</text>
+<text x="1663" y="200" font-size="21" font-weight="400" fill="#455875" text-anchor="end">Tensor shapes use C × H × W</text>
+<polyline points="218,340 218,372" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="218,372 223,362 213,362" fill="#815018"/>
+<polyline points="218,436 218,499" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="218,499 223,489 213,489" fill="#815018"/>
+<rect x="76" y="233" width="284" height="106" rx="12" fill="#F4F7FC" stroke="#C4D2E2" stroke-width="1.7"/>
+<text x="218" y="270" font-size="24" font-weight="700" fill="#344A63" text-anchor="middle">Normalized RGB</text>
+<text x="218" y="295" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Resize and mean-pad to 512²</text>
+<text x="218" y="320" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">3 × 512 × 512</text>
+<rect x="76" y="375" width="284" height="60" rx="12" fill="#FFF4E1" stroke="#D7AF71" stroke-width="1.7"/>
+<text x="218" y="402.5" font-size="22" font-weight="700" fill="#815018" text-anchor="middle">RGB skip · 3×3 /2</text>
+<text x="218" y="423.5" font-size="19" font-weight="400" fill="#455875" text-anchor="middle">3 → 16 ch · 256 × 256</text>
+<rect x="76" y="502" width="284" height="107" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="218" y="539.5" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">D0 · Separable</text>
+<text x="218" y="564.5" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Concat 48 + 16 → 64 ch</text>
+<text x="218" y="589.5" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">32 × 256 × 256</text>
+<polyline points="362,287 398,287" fill="none" stroke="#455875" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="398,287 388,282 388,292" fill="#455875"/>
+<polyline points="400,555 364,555" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="364,555 374,560 374,550" fill="#08675A"/>
+<text x="381" y="542" font-size="21" font-weight="700" fill="#08675A" text-anchor="middle">×2</text>
+<polyline points="544,340 544,372" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="544,372 549,362 539,362" fill="#815018"/>
+<polyline points="544,436 544,499" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="544,499 549,489 539,489" fill="#815018"/>
+<rect x="402" y="233" width="284" height="106" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="544" y="270" font-size="24" font-weight="700" fill="#234F8A" text-anchor="middle">E1 · Stage 1</text>
+<text x="544" y="295" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">4×4 conv /4 → LN → 3 blocks</text>
+<text x="544" y="320" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">96 × 128 × 128</text>
+<rect x="402" y="375" width="284" height="60" rx="12" fill="#FFF4E1" stroke="#D7AF71" stroke-width="1.7"/>
+<text x="544" y="402.5" font-size="22" font-weight="700" fill="#815018" text-anchor="middle">P1 · 1×1 projection</text>
+<text x="544" y="423.5" font-size="19" font-weight="400" fill="#455875" text-anchor="middle">96 → 48 ch · 128 × 128</text>
+<rect x="402" y="502" width="284" height="107" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="544" y="539.5" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">D1 · Separable</text>
+<text x="544" y="564.5" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Concat 64 + 48 → 112 ch</text>
+<text x="544" y="589.5" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">48 × 128 × 128</text>
+<polyline points="688,287 724,287" fill="none" stroke="#455875" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="724,287 714,282 714,292" fill="#455875"/>
+<polyline points="726,555 690,555" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="690,555 700,560 700,550" fill="#08675A"/>
+<text x="707" y="542" font-size="21" font-weight="700" fill="#08675A" text-anchor="middle">×2</text>
+<polyline points="870,340 870,372" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="870,372 875,362 865,362" fill="#815018"/>
+<polyline points="870,436 870,499" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="870,499 875,489 865,489" fill="#815018"/>
+<rect x="728" y="233" width="284" height="106" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="870" y="270" font-size="24" font-weight="700" fill="#234F8A" text-anchor="middle">E2 · Stage 2</text>
+<text x="870" y="295" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Downsample /2 → 3 blocks</text>
+<text x="870" y="320" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">192 × 64 × 64</text>
+<rect x="728" y="375" width="284" height="60" rx="12" fill="#FFF4E1" stroke="#D7AF71" stroke-width="1.7"/>
+<text x="870" y="402.5" font-size="22" font-weight="700" fill="#815018" text-anchor="middle">P2 · 1×1 projection</text>
+<text x="870" y="423.5" font-size="19" font-weight="400" fill="#455875" text-anchor="middle">192 → 64 ch · 64 × 64</text>
+<rect x="728" y="502" width="284" height="107" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="870" y="539.5" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">D2 · Separable</text>
+<text x="870" y="564.5" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Concat 96 + 64 → 160 ch</text>
+<text x="870" y="589.5" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">64 × 64 × 64</text>
+<polyline points="1014,287 1050,287" fill="none" stroke="#455875" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1050,287 1040,282 1040,292" fill="#455875"/>
+<polyline points="1052,555 1016,555" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1016,555 1026,560 1026,550" fill="#08675A"/>
+<text x="1033" y="542" font-size="21" font-weight="700" fill="#08675A" text-anchor="middle">×2</text>
+<polyline points="1196,340 1196,372" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1196,372 1201,362 1191,362" fill="#815018"/>
+<polyline points="1196,436 1196,499" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1196,499 1201,489 1191,489" fill="#815018"/>
+<rect x="1054" y="233" width="284" height="106" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="1196" y="270" font-size="24" font-weight="700" fill="#234F8A" text-anchor="middle">E3 · Stage 3</text>
+<text x="1196" y="295" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Downsample /2 → 9 blocks</text>
+<text x="1196" y="320" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">384 × 32 × 32</text>
+<rect x="1054" y="375" width="284" height="60" rx="12" fill="#FFF4E1" stroke="#D7AF71" stroke-width="1.7"/>
+<text x="1196" y="402.5" font-size="22" font-weight="700" fill="#815018" text-anchor="middle">P3 · 1×1 projection</text>
+<text x="1196" y="423.5" font-size="19" font-weight="400" fill="#455875" text-anchor="middle">384 → 96 ch · 32 × 32</text>
+<rect x="1054" y="502" width="284" height="107" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="1196" y="539.5" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">D3 · Separable</text>
+<text x="1196" y="564.5" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Concat 128 + 96 → 224 ch</text>
+<text x="1196" y="589.5" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">96 × 32 × 32</text>
+<polyline points="1340,287 1376,287" fill="none" stroke="#455875" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1376,287 1366,282 1366,292" fill="#455875"/>
+<polyline points="1378,555 1342,555" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1342,555 1352,560 1352,550" fill="#08675A"/>
+<text x="1359" y="542" font-size="21" font-weight="700" fill="#08675A" text-anchor="middle">×2</text>
+<polyline points="1522,340 1522,372" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1522,372 1527,362 1517,362" fill="#815018"/>
+<polyline points="1522,436 1522,499" fill="none" stroke="#815018" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1522,499 1527,489 1517,489" fill="#815018"/>
+<rect x="1380" y="233" width="284" height="106" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="1522" y="270" font-size="24" font-weight="700" fill="#234F8A" text-anchor="middle">E4 · Stage 4</text>
+<text x="1522" y="295" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">Downsample /2 → 3 blocks</text>
+<text x="1522" y="320" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">768 × 16 × 16</text>
+<rect x="1380" y="375" width="284" height="60" rx="12" fill="#FFF4E1" stroke="#D7AF71" stroke-width="1.7"/>
+<text x="1522" y="402.5" font-size="22" font-weight="700" fill="#815018" text-anchor="middle">P4 · 1×1 projection</text>
+<text x="1522" y="423.5" font-size="19" font-weight="400" fill="#455875" text-anchor="middle">768 → 128 ch · 16 × 16</text>
+<rect x="1380" y="502" width="284" height="107" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="1522" y="539.5" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">D4 · Separable</text>
+<text x="1522" y="564.5" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">128 → 128 ch</text>
+<text x="1522" y="589.5" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">128 × 16 × 16</text>
+<text x="76" y="484" font-size="27" font-weight="700" fill="#08675A" text-anchor="start">Decoder</text>
+<text x="76" y="641" font-size="22" font-weight="700" fill="#08675A" text-anchor="start">Mask head</text>
+<polyline points="218,610 218,661" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="218,661 223,651 213,651" fill="#08675A"/>
+<polyline points="362,707 398,707" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="398,707 388,702 388,712" fill="#08675A"/>
+<polyline points="688,707 724,707" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="724,707 714,702 714,712" fill="#08675A"/>
+<rect x="76" y="664" width="284" height="87" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="218" y="704" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">1×1 conv · with bias</text>
+<text x="218" y="729" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">1 × 256 × 256</text>
+<rect x="402" y="664" width="284" height="87" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="544" y="704" font-size="24" font-weight="700" fill="#08675A" text-anchor="middle">Bilinear ×2</text>
+<text x="544" y="729" font-size="20" font-weight="400" fill="#455875" text-anchor="middle">256 → 512 per side</text>
+<rect x="728" y="664" width="284" height="87" rx="12" fill="#F4F7FC" stroke="#C4D2E2" stroke-width="1.7"/>
+<text x="870" y="704" font-size="24" font-weight="700" fill="#344A63" text-anchor="middle">Mask logits</text>
+<text x="870" y="729" font-size="20" font-weight="650" fill="#14243B" text-anchor="middle">1 × 512 × 512</text>
+<rect x="1054" y="639" width="610" height="115" rx="13" fill="#F3F7FA" stroke="#CEDDE8" stroke-width="1.7"/>
+<text x="1071" y="670" font-size="23" font-weight="700" fill="#14243B" text-anchor="start">Feature fusion</text>
+<text x="1071" y="702" font-size="21" font-weight="400" fill="#455875" text-anchor="start">Horizontal ×2 arrows are bilinear upsampling.</text>
+<text x="1071" y="731" font-size="21" font-weight="400" fill="#455875" text-anchor="start">Vertical skips use a convolution, GN(8), and GELU.</text>
+<text x="76" y="784" font-size="20" font-weight="400" fill="#455875" text-anchor="start">Encoder downsampling applies LayerNorm followed by a 2×2 convolution with stride 2.</text>
+<rect x="48" y="828" width="1042" height="240" rx="20" fill="#FFFFFF" stroke="#CAD7E7" stroke-width="1.7"/>
+<text x="75" y="873" font-size="28" font-weight="740" fill="#234F8A" text-anchor="start">Inside one ConvNeXt block</text>
+<rect x="126" y="903" width="115" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="183.5" y="932" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">DW 7×7</text>
+<text x="183.5" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">C → C</text>
+<polyline points="242,936 256,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="256,936 246,931 246,941" fill="#234F8A"/>
+<rect x="258" y="903" width="119" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="317.5" y="942.5" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">LayerNorm</text>
+<polyline points="378,936 392,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="392,936 382,931 382,941" fill="#234F8A"/>
+<rect x="394" y="903" width="112" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="450" y="932" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">Linear</text>
+<text x="450" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">C → 4C</text>
+<polyline points="507,936 521,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="521,936 511,931 511,941" fill="#234F8A"/>
+<rect x="523" y="903" width="85" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="565.5" y="942.5" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">GELU</text>
+<polyline points="609,936 623,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="623,936 613,931 613,941" fill="#234F8A"/>
+<rect x="625" y="903" width="112" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="681" y="932" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">Linear</text>
+<text x="681" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">4C → C</text>
+<polyline points="738,936 752,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="752,936 742,931 742,941" fill="#234F8A"/>
+<rect x="754" y="903" width="157" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="832.5" y="932" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">Layer scale</text>
+<text x="832.5" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">Stochastic depth</text>
+<polyline points="912,936 926,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="926,936 916,931 916,941" fill="#234F8A"/>
+<rect x="928" y="903" width="65" height="66" rx="12" fill="#EAF2FF" stroke="#95B6E3" stroke-width="1.7"/>
+<text x="960.5" y="942.5" font-size="19" font-weight="700" fill="#234F8A" text-anchor="middle">Add</text>
+<polyline points="994,936 1032,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1032,936 1022,931 1022,941" fill="#234F8A"/>
+<text x="75" y="943" font-size="23" font-weight="700" fill="#234F8A" text-anchor="start">x</text>
+<polyline points="92,936 123,936" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="123,936 113,931 113,941" fill="#234F8A"/>
+<polyline points="107,936 107,1012 960.5,1012 960.5,972" fill="none" stroke="#234F8A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<polygon points="960.5,972 955.5,982 965.5,982" fill="#234F8A"/>
+<circle cx="107" cy="936" r="3.7" fill="#234F8A"/>
+<text x="130" y="1002" font-size="19" font-weight="650" fill="#234F8A" text-anchor="start">Identity skip</text>
+<text x="75" y="1043" font-size="20" font-weight="400" fill="#455875" text-anchor="start">LayerNorm and linear layers act on channels at each spatial position.</text>
+<rect x="1107" y="828" width="585" height="240" rx="20" fill="#FFFFFF" stroke="#CAD7E7" stroke-width="1.7"/>
+<text x="1133" y="873" font-size="28" font-weight="740" fill="#08675A" text-anchor="start">Inside one decoder block</text>
+<rect x="1132" y="903" width="147" height="66" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="1205.5" y="933" font-size="20" font-weight="700" fill="#08675A" text-anchor="middle">DW 3×3</text>
+<text x="1205.5" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">Cin → Cin</text>
+<polyline points="1280,936 1300,936" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1300,936 1290,931 1290,941" fill="#08675A"/>
+<rect x="1304" y="903" width="147" height="66" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="1377.5" y="933" font-size="20" font-weight="700" fill="#08675A" text-anchor="middle">PW 1×1</text>
+<text x="1377.5" y="953" font-size="18" font-weight="400" fill="#455875" text-anchor="middle">Cin → Cout</text>
+<polyline points="1452,936 1472,936" fill="none" stroke="#08675A" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1472,936 1462,931 1462,941" fill="#08675A"/>
+<rect x="1476" y="903" width="190" height="66" rx="12" fill="#E7F6F2" stroke="#8CBFB6" stroke-width="1.7"/>
+<text x="1571" y="943" font-size="20" font-weight="700" fill="#08675A" text-anchor="middle">GN(8) → GELU</text>
+<text x="1133" y="1009" font-size="21" font-weight="400" fill="#455875" text-anchor="start">Preserves height and width with stride 1.</text>
+<text x="1133" y="1043" font-size="20" font-weight="400" fill="#455875" text-anchor="start">The pointwise convolution sets the output width.</text>
+<text x="51" y="1104" font-size="20" font-weight="400" fill="#455875" text-anchor="start">DW/PW = depthwise/pointwise convolution  ·  LN/GN = layer/group normalization  ·  /s = stride s</text>
+</g></svg>
