@@ -1,8 +1,8 @@
-# Cross-centre polyp segmentation on PolypGen
+# PolypNet for cross-centre polyp segmentation
 
-How well does a segmentation model trained on one set of hospitals perform at a hospital it has never seen? This study compares a **ConvNeXt-Tiny encoder with a custom decoder** against **DeepLabV3+–ResNet-101** on two held-out centres from the PolypGen single-frame subset.
+How well does a segmentation model trained on one set of hospitals perform at a hospital it has never seen? This study compares a **PolypNet (ConvNeXt-Tiny with a custom decoder)** against **DeepLabV3+–ResNet-101** on two held-out centres from the PolypGen single-frame subset.
 
-[Results](#held-out-results) · [Data and evaluation](#data-and-evaluation) · [Run the experiments](#run-the-experiments) · [Ablation](#input-and-residual-head-ablation)
+[Results](#held-out-results) · [PolypNet architecture](#polypnet-architecture) · [Data and evaluation](#data-and-evaluation) · [Run the experiments](#run-the-experiments)
 
 ## Held-out results
 
@@ -17,7 +17,15 @@ How well does a segmentation model trained on one set of hospitals perform at a 
 
 ConvNeXt gained **1.79 Dice points on C3** and **5.99 on C6** at the source-validation threshold of 0.35. The ranking held at 0.50. ConvNeXt had 28.03M parameters versus 58.75M for DeepLabV3+. Timing used FP32, batch size one, 512 × 512 inputs, 20 warm-up passes and 100 timed passes on a Tesla T4. It measures GPU model execution with a preloaded input, ahead of mask postprocessing.
 
-[Full-run metrics CSV](results/full_runs.csv) · [Pilot metrics CSV](results/pilot_runs.csv)
+[Full-run metrics CSV](results/full_runs.csv)
+
+## PolypNet architecture
+
+![PolypNet architecture diagram showing four ConvNeXt-Tiny encoder stages, four channel projections, a high-resolution RGB skip, five depthwise-separable decoder stages, and the one-channel mask head.](assets/polypnet-architecture.svg)
+
+The encoder uses four ImageNet-pretrained ConvNeXt-Tiny stages at strides 4, 8, 16, and 32. The decoder combines projected encoder features at matching resolutions, then adds a 256 × 256 RGB skip at its final stage. A 1 × 1 convolution and bilinear upsampling produce a 1 × 512 × 512 logit map. [PolypNet model code](polypgen/models.py) · [TorchVision ConvNeXt implementation](https://github.com/pytorch/vision/blob/main/torchvision/models/convnext.py)
+
+[Vector SVG](assets/polypnet-architecture.svg) · [High-resolution PNG](assets/polypnet-architecture.png)
 
 ## Data and evaluation
 
@@ -40,13 +48,14 @@ flowchart LR
 
 ## Run the experiments
 
-Use a CUDA-enabled PyTorch and TorchVision installation, Git, and a local copy of the PolypGen v3 single-frame data. The original Colab logs report PyTorch 2.14.1+cu130, TorchVision 0.29.1+cu130, and a Tesla T4. New GPU and software configurations can produce different timings and training outcomes. [PyTorch installation](https://pytorch.org/get-started/locally/)
+Use Python 3.10–3.14, Git, an NVIDIA GPU with a driver compatible with the PyTorch CUDA build, and a local copy of the PolypGen v3 single-frame data. The installation below matches the PyTorch 2.14.1, TorchVision 0.29.1, and CUDA 13.0 versions recorded in Colab. The original training and timing used a Tesla T4. GPU and software changes can affect the results and timings. [PyTorch 2.14.1 installation](https://pytorch.org/get-started/previous-versions/#v2141)
 
 Keep the original directory layout with `data_C1` through `data_C6` and each centre’s `images_C*` and `masks_C*` subfolders. The audit checks the original JPEG bytes, including both image and mask ledgers. It regenerates the frozen split without the original Colab Drive paths. Use the directory containing the six centre folders as `DATA_ROOT`. [PolypGen dataset access](https://www.synapse.org/Synapse:syn45200214)
 
 Run from the project root. These examples use a Bash shell.
 
 ```bash
+python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt
 DATA_ROOT="/path/to/PolypGen2021_MultiCenterData_v3"
 MANIFEST="data/polypgen_v3_centre_folds.json"
@@ -82,25 +91,14 @@ python -m polypgen benchmark --data-root "$DATA_ROOT" --manifest "$MANIFEST" \
 
 | Output under `runs/reports/` | Contents |
 | --- | --- |
-| `evaluation.json` | Source-validation threshold grid and held-out summaries for all four models |
+| `evaluation.json` | Source-validation threshold grid and held-out summaries for all four runs |
 | `<model>_<centre>/per_frame.csv` | Image path, content group, Dice or empty-mask status, and predicted foreground area |
 | `<model>_<centre>/masks_<threshold>/` | Native-resolution PNGs when `--save-masks` is enabled |
 | `latency.json` | GPU name, parameter counts, timing settings, median and p95 |
 
-## Input and residual-head ablation
-
-Each pilot ran for 750 updates. Scores below are source-validation Dice at the threshold selected for each arm. Whole-image input also led both folds at the common threshold of 0.50 and was used for the full runs.
-
-| Input or model variant | C3 held-out split | C6 held-out split |
-| --- | ---: | ---: |
-| Whole-image input | **0.7859** | **0.8169** |
-| Native-resolution tiles | 0.5486 | 0.5933 |
-| Rescaled tiles | 0.7123 | 0.7535 |
-| Rescaled tiles + residual head | 0.7324 | 0.7383 |
-
 ## Provenance and scope
 
-The figure, tables, and bundled CSVs come from the original notebook’s saved Colab outputs. The command-line code is a refactor of the full-training and evaluation stages. Its GPU runs still need to be verified with the data and checkpoints. The pilot table records the eight historical runs. Reproducing those runs requires recovering the original `run_pilot()` implementation, which is absent from the notebook export.
+The results figure, table, and CSV come from the original notebook’s saved Colab outputs. The command-line code is a refactor of the full-training and evaluation stages. The refactor still requires end-to-end GPU verification with PolypGen v3 and the pinned benchmark checkout.
 
 The full comparison uses the same experiment budget for both models and one seed. It covers the C3 and C6 single-frame splits. The published PolypGen technical validation also used sequence frames and a different training recipe. [PolypGen technical validation](https://pmc.ncbi.nlm.nih.gov/articles/PMC9902556/#Sec10)
 
