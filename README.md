@@ -17,7 +17,7 @@ How well does a segmentation model trained on one set of hospitals perform at a 
 
 ConvNeXt gained **1.79 Dice points on C3** and **5.99 on C6** at the source-validation threshold of 0.35. The ranking held at 0.50. ConvNeXt had 28.03M parameters versus 58.75M for DeepLabV3+. Timing used FP32, batch size one, 512 × 512 inputs, 20 warm-up passes and 100 timed passes on a Tesla T4. It measures GPU model execution with a preloaded input, ahead of mask postprocessing.
 
-[Full-run metrics CSV](results/full_runs.csv)
+[Full-run metrics CSV](full_runs.csv)
 
 ## PolypNet architecture
 
